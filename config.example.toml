@@ -1,0 +1,20 @@
+# CoolPi Fan Control Configuration
+
+[gpio]
+fan_pin = 18  # GPIO pin for fan control (PWM capable)
+temp_sensor_pin = 4  # GPIO pin for temperature sensor (if using GPIO-based sensor)
+
+[temperature]
+enable_temp_control = true
+temp_threshold_low = 50.0   # Temperature in Celsius to start fan
+temp_threshold_high = 70.0  # Temperature in Celsius for max fan speed
+check_interval_seconds = 5
+
+[fan]
+min_speed = 30    # Minimum fan speed percentage (0-100)
+max_speed = 100   # Maximum fan speed percentage (0-100)
+default_speed = 50
+
+[api]
+host = "0.0.0.0"
+port = 8080

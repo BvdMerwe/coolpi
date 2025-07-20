@@ -1,0 +1,25 @@
+version: '3.8'
+
+services:
+  coolpi:
+    build: .
+    container_name: coolpi-fan-controller
+    restart: unless-stopped
+    ports:
+      - "8080:8080"
+    volumes:
+      - ./config.toml:/app/config.toml:ro
+      - /sys:/sys:ro  # Access to system thermal information
+    devices:
+      - /dev/gpiomem:/dev/gpiomem  # Access to GPIO (if available)
+    privileged: false
+    cap_add:
+      - SYS_RAWIO  # Required for GPIO access
+    environment:
+      - RUST_LOG=info
+    networks:
+      - coolpi-network
+
+networks:
+  coolpi-network:
+    driver: bridge
