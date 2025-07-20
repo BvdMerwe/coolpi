@@ -51,10 +51,13 @@ impl FanController {
         Request::builder()
             .with_line(self.pin)
             .as_output(value)
-            .request()
+            .request()?
     }
 
     fn pin_read(&mut self) -> Value {
-        Request::builder().with_line(self.pin).as_input().request()
+        Request::builder()
+            .with_line(self.pin)
+            .as_input()
+            .request()?
     }
 }
